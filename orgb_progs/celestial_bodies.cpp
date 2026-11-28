@@ -4,10 +4,14 @@
 #include <iostream>
 
 // Compilação
-// gcc celestial_bodies.c -o celestial_bodies -static
+// g++ celestial_bodies.cpp -o celestial_bodies -static
 
-#define NUM_CELESTIALBODIES 128
-#define NUM_STEPS 10
+// Simulação
+// ./gem5 orgb_configs/simulate.py run-benchmark -c orgb_progs/celestial_bodies
+
+#define NUM_CELESTIALBODIES 512
+#define NUM_STEPS 2
+
 #define MIN_MASS 1e20
 #define MAX_MASS 1e24
 #define MAX_POS 1e9
