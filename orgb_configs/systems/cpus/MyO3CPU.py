@@ -76,7 +76,7 @@ class My_FP_MultDiv(FUDesc):
     opList = [ OpDesc(opClass='FloatMult', opLat=4),
                OpDesc(opClass='FloatDiv',  opLat=12, pipelined=False),
                OpDesc(opClass='FloatSqrt', opLat=24, pipelined=False) ]
-    count = 1
+    count = 1 # (1), 2, 3, 4
 
 class My_SIMD_Unit(FUDesc):
     opList = [ OpDesc(opClass='SimdAdd',          opLat=2),
@@ -179,7 +179,7 @@ class MyO3CPU(DerivO3CPU):
     decodeWidth   = 8 # Decode width
     renameWidth   = 8 # Rename width
     dispatchWidth = 8 # Dispatch width
-    issueWidth    = 4 # Issue width
+    issueWidth    = 4 # Issue width       # 2, (4), 6, 8
     wbWidth       = 8 # Writeback width
     commitWidth   = 8 # Commit width
     squashWidth   = 16 # Squash width
