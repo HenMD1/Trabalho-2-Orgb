@@ -38,7 +38,11 @@ color(0pt)=(lower.bg); color(2pt)=(lower.bg); color(4pt)=(lower.bg)}
 % frame title customization
 \setbeamertemplate{frametitle}{%
     \vspace*{0.5em}
-    \bfseries\insertframetitle\par
+    \bfseries\insertframetitle
+    \hfill
+    {\normalfont\footnotesize
+     \color{DarkBlue!65}\insertsectionhead}
+    \par
     \vskip-6pt
     \hrulefill\vspace{-0.1em}
 }

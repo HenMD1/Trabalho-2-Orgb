@@ -5,61 +5,223 @@
 \usepackage{graphicx} % Allows including images
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
 
+% Demais bibliotecas
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplots}
 
-\title{SimplePlus Beamer Theme}
-\subtitle{Subtitle}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
 
-\author{Pin-Yen Huang}
+\title{Apresentação Trabalho 2 - Orgb}
+\subtitle{Modificações em uma máquina superescalar}
 
-\institute
-{
-    Department of Computer Science and Information Engineering \\
-    National Taiwan University % Your institution for the title page
+\author{
+    Henrique Dias (598729) \\
+    nome (matricula) \\
+    nome (matricula) \\
+    nome (matricula)
 }
-\date{\today} % Date, can be changed to a custom date
 
-%----------------------------------------------------------------------------------------
-%    PRESENTATION SLIDES
-%----------------------------------------------------------------------------------------
+\date{\today}
+\institute{
+    Departamento de Informática \\
+    Universidade do Rio Grande do Sul
+}
 
 \begin{document}
-
 \begin{frame}
     \titlepage
 \end{frame}
 
-\begin{frame}{Overview}
+\begin{frame}{Sumário}
     \tableofcontents
 \end{frame}
 
-\section{First Section}
-\begin{frame}{Blocks of Highlighted Text}
-    \begin{block}{Block}
-        Sample text
-    \end{block}
+\section{Configuração fixa e parâmetros alterados}
+\begin{frame}{Modificações}
+    Para a configuração fixa, modificamos esses parâmetros abaixo da configuração padrão.
 
-    \begin{alertblock}{Alertblock}
-        Sample text in red box
-    \end{alertblock}
+    \begin{columns}[T, onlytextwidth]
+        \small
+    
+        \begin{column}{0.27\textwidth}
+            \centering
+            \textbf{Instruções por ciclo}
+    
+            \begin{itemize}
+                \item fetchWidth $2 \rightarrow 8$
+                \item decodeWidth $2 \rightarrow 8$
+                \item renameWidth $2 \rightarrow 8$
+                \item dispatchWidth $2 \rightarrow 8$
+                \item issueWidth $2 \rightarrow 4$
+                \item wbWidth $2 \rightarrow 8$
+                \item commitWidth $2 \rightarrow 8$
+            \end{itemize}
+        \end{column}
+    
+        \begin{column}{0.36\textwidth}
+            \centering
+            \textbf{Registradores e buffers}
+    
+            \begin{itemize}
+                \item numIQEntries $32 \rightarrow 128$
+                \item numROBEntries $96 \rightarrow 256$
+                \item LQEntries $20 \rightarrow 64$
+                \item numPhysIntRegs $96 \rightarrow 192$
+                \item numPhysFloatRegs $96 \rightarrow 192$
+            \end{itemize}
+        \end{column}
+    
+        \begin{column}{0.35\textwidth}
+            \centering
+            \textbf{Unidades funcionais}
+    
+            \begin{itemize}
+                \item MyIntMultDiv.count $1 \rightarrow 2$
+                \item My\_FP\_ALU.count $1 \rightarrow 2$
+                \item My\_SIMD\_Unit $1 \rightarrow 2$
+                \item MyMemUnit.count $1 \rightarrow 2$
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    
+    \vspace{\baselineskip}
+    Essa seleção foi feita para tentar garantir que as reduções em uma variável criem os gargalos esperados e os aumentos não criem gargalos inesperados.
+\end{frame}
 
-    \begin{examples}
-        Sample text in green box. The title of the block is ``Examples".
-    \end{examples}
+\begin{frame}{Parâmetros}
+    Os parâmetros selecionados para serem alterados foram
+    \begin{itemize}
+        \item Tamanho da memória cache L1 de dados: (16kB, \textbf{*32kB}, 64kB, 128kB) 
+        \item Quantidade de unidades funcionais de multiplicação e divisão: (\textbf{*1},  2, 3, 4)
+        \item Quantidade máxima de instruções emitidas: (2, \textbf{*4}, 6, 8)
+    \end{itemize}
+
+    \vspace{\baselineskip}
+    E os algoritmos escolhidos foram
+    \begin{itemize}
+        \item Algoritmo de Bellman-held-karp
+        \item Simulador de corpo celestiais
+        \item FFT para produtos de polinômios
+    \end{itemize}
+
+    É esperado que cada um deles seja mais beneficiado pelo parâmetro correspondente.
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, font=\small\itshape] at (current page.south west)
+        {*configuração fixa};
+    \end{tikzpicture}
 \end{frame}
 
 
-\begin{frame}{Theorem}
-    \begin{theorem}[Mass--energy equivalence]
-        $E = mc^2$
-    \end{theorem}
+\section{Configuração 1}
+\begin{frame}{Resultados}
+    Para as alterações na cache registramos os seguintes dados:
+
+    \par
+    \centering
+    \scriptsize
+
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={
+                group size=1 by 3,
+                vertical sep=0.4cm,
+                x descriptions at=edge bottom
+            },
+            width=0.85\textwidth,
+            height=0.15\textheight,
+            scale only axis,
+            grid=major,
+            xmin=5,
+            xmax=139,
+            xtick={16,32,64,128},
+            scaled y ticks=false,
+            yticklabel style={
+                /pgf/number format/fixed,
+                /pgf/number format/fixed zerofill,
+                /pgf/number format/precision=5
+            },
+            ylabel style={
+                at={(axis description cs:-0.11,0.5)},
+                anchor=center
+            }
+        ]
+
+        % Gráfico 1
+        \nextgroupplot[
+            ylabel={IPC},
+            ytick=data
+        ]
+        \addplot[blue, mark=o]
+        coordinates {
+            (16,  0.528274)
+            (32,  0.529833)
+            (64,  0.531035)
+            (128, 0.532121)
+        };
+
+        % Gráfico 2
+        \nextgroupplot[
+            ylabel={Tempo (seg)},
+            ytick=data
+        ]
+        \addplot[blue, mark=o]
+        coordinates {
+            (16,  0.022542)
+            (32,  0.022476)
+            (64,  0.022425)
+            (128, 0.022379)
+        };
+
+        % Gráfico 3
+        \nextgroupplot[
+            xlabel={Tamanho da memória cache L1 (kB)},
+            ylabel={Missrate},
+            ytick=data,
+            legend to name=legendaBellman,
+            legend style={
+                draw=none,
+                font=\scriptsize
+            }
+        ]
+        \addplot[blue, mark=o]
+        coordinates {
+            (16,  0.003898)
+            (32,  0.001900)
+            (64,  0.000918)
+            (128, 0.000395)
+        };
+        \addlegendentry{Bellman--Held--Karp}
+
+        \end{groupplot}
+    \end{tikzpicture}
+
+    % Legenda compartilhada
+    \par
+    \vfill
+    \centering
+    \pgfplotslegendfromname{legendaBellman}
+
+\end{frame}
+
+\begin{frame}{Análise}
 \end{frame}
 
 
-\begin{frame}{Figure}
-    Uncomment the code on this slide to include your own image from the same directory as the template .TeX file.
-    % \begin{figure}
-    % \includegraphics[width=0.8\linewidth]{test}
-    % \end{figure}
+\section{Configuração 2}
+\begin{frame}{Resultados}
+\end{frame}
+
+\begin{frame}{Análise}
+\end{frame}
+
+\section{Configuração 3}
+\begin{frame}{Resultados}
+\end{frame}
+
+\begin{frame}{Análise}
 \end{frame}
 
 
