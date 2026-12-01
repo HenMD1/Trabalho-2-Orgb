@@ -6,9 +6,7 @@
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
 
 % Demais bibliotecas
-\usepackage{tikz}
-\usepackage{pgfplots}
-\usepackage{pgfplots}
+\usepackage{tikz, pgfplots, calc, color}
 
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
@@ -101,7 +99,7 @@
     \vspace{\baselineskip}
     E os algoritmos escolhidos foram
     \begin{itemize}
-        \item Algoritmo de Bellman-held-karp
+        \item Algoritmo Bellman-Held-Karp
         \item Simulador de corpo celestiais
         \item FFT para produtos de polinômios
     \end{itemize}
@@ -198,7 +196,7 @@
         \end{groupplot}
     \end{tikzpicture}
 
-    % Legenda compartilhada
+    % Legenda
     \par
     \vfill
     \centering
@@ -207,6 +205,29 @@
 \end{frame}
 
 \begin{frame}{Análise}
+
+{\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{Bellman-Held-Karp} \par
+{\small
+Esse era o algoritmo que esperavamos que mais se beneficiasse com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica, ou seja, precisa consultar uma tabela de valores com muita frequência. {\color{red} Isso ocorreu: note que a queda de missrate foi de 51,26\%, 51,68\% e 56,97\%, respectivamente, maior que os outros algoritmos.}
+}
+
+\textbf{Simulador de corpo celestiais} \par
+{\small
+[texto].
+}
+
+\textbf{FFT para produtos de polinômios} \par
+{\small
+[texto].
+}
+
+\textbf{Média de IPC} \par
+{\small
+[texto].
+}
+
+
 \end{frame}
 
 
