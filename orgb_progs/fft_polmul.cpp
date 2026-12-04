@@ -11,7 +11,7 @@
 // Simulação
 // ./gem5 orgb_configs/simulate.py run-benchmark -c orgb_progs/fft_polmul
 
-#define NUM_COEFFICIENTS 256
+#define NUM_COEFFICIENTS 1024
 constexpr double PI = 3.14159265358979323846;
 
 
