@@ -101,7 +101,7 @@
     \begin{itemize} 
         \item Algoritmo Bellman-Held-Karp (8 vértices)
         \item Simulador de corpo celestiais (512 planetas, 2 passos)
-        \item FFT para produtos de polinômios (256 coeficientes)
+        \item FFT para produtos de polinômios (1024 coeficientes)
     \end{itemize}
 
     É esperado que cada um deles seja mais beneficiado pelo parâmetro correspondente.
@@ -148,8 +148,8 @@
         ]
 
         % Gráfico 1
-        % BHK
         \nextgroupplot[ylabel={IPC}]
+        % BHK
         \addplot[blue, mark=o]
         coordinates {
             (16,  0.528274)
@@ -167,10 +167,19 @@
             (128, 1.268245)
         };
 
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (16,  0.956539)
+            (32,  0.959280)
+            (64,  0.963434)
+            (128, 0.962359)
+        };
+
 
         % Gráfico 2
-        % BHK
         \nextgroupplot[ylabel={Tempo (seg)}]
+        % BHK
         \addplot[blue, mark=o]
         coordinates {
             (16,  0.022542)
@@ -187,19 +196,30 @@
             (64,  0.025755)
             (128, 0.025754)
         };
-        
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (16,  0.019759)
+            (32,  0.019703)
+            (64,  0.019618)
+            (128, 0.019640)
+        };
 
         % Gráfico 3
-        % BHK
         \nextgroupplot[
             xlabel={Tamanho da memória cache L1 (kB)},
             ylabel={Missrate},
+            legend columns=-1,
             legend to name=legendaBellman,
             legend style={
+                column sep=4pt,
                 draw=none,
                 font=\scriptsize
             }
         ]
+        
+        % BHK
         \addplot[blue, mark=o]
         coordinates {
             (16,  0.003898)
@@ -216,8 +236,19 @@
             (64,  0.000066)
             (128, 0.000063)
         };
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (16,  0.002992)
+            (32,  0.001951)
+            (64,  0.001046)
+            (128, 0.000367)
+        };
         
         \addlegendentry{Bellman--Held--Karp}
+        \addlegendentry{Simulador de corpo celestiais}
+        \addlegendentry{FFT para produtos de polinômios}
 
         \end{groupplot}
     \end{tikzpicture}
