@@ -11,20 +11,20 @@
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 
-\title{Apresentação Trabalho 2 - Orgb}
+\title{Apresentação do Trabalho 2 - Orgb}
 \subtitle{Modificações em uma máquina superescalar}
 
 \author{
-    Henrique Dias (598729) \\
-    nome (matricula) \\
-    nome (matricula) \\
-    nome (matricula)
+    Esthevan da Silva,
+    Henrique Dias,
+    Leonardo Gamarra,
+    João Gabriel Clementel
 }
 
 \date{\today}
 \institute{
-    Departamento de Informática \\
-    Universidade do Rio Grande do Sul
+    Instituto de Informática \\
+    Universidade Federal do Rio Grande do Sul
 }
 
 \begin{document}
@@ -98,10 +98,10 @@
 
     \vspace{\baselineskip}
     E os algoritmos escolhidos foram
-    \begin{itemize}
-        \item Algoritmo Bellman-Held-Karp
-        \item Simulador de corpo celestiais
-        \item FFT para produtos de polinômios
+    \begin{itemize} 
+        \item Algoritmo Bellman-Held-Karp (8 vértices)
+        \item Simulador de corpo celestiais (512 planetas, 2 passos)
+        \item FFT para produtos de polinômios (256 coeficientes)
     \end{itemize}
 
     É esperado que cada um deles seja mais beneficiado pelo parâmetro correspondente.
@@ -148,10 +148,8 @@
         ]
 
         % Gráfico 1
-        \nextgroupplot[
-            ylabel={IPC},
-            ytick=data
-        ]
+        % BHK
+        \nextgroupplot[ylabel={IPC}]
         \addplot[blue, mark=o]
         coordinates {
             (16,  0.528274)
@@ -160,11 +158,19 @@
             (128, 0.532121)
         };
 
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (16,  1.235593)
+            (32,  1.262461)
+            (64,  1.268223)
+            (128, 1.268245)
+        };
+
+
         % Gráfico 2
-        \nextgroupplot[
-            ylabel={Tempo (seg)},
-            ytick=data
-        ]
+        % BHK
+        \nextgroupplot[ylabel={Tempo (seg)}]
         \addplot[blue, mark=o]
         coordinates {
             (16,  0.022542)
@@ -173,11 +179,21 @@
             (128, 0.022379)
         };
 
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (16,  0.026435)
+            (32,  0.025872)
+            (64,  0.025755)
+            (128, 0.025754)
+        };
+        
+
         % Gráfico 3
+        % BHK
         \nextgroupplot[
             xlabel={Tamanho da memória cache L1 (kB)},
             ylabel={Missrate},
-            ytick=data,
             legend to name=legendaBellman,
             legend style={
                 draw=none,
@@ -191,6 +207,16 @@
             (64,  0.000918)
             (128, 0.000395)
         };
+
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (16,  0.012324)
+            (32,  0.002294)
+            (64,  0.000066)
+            (128, 0.000063)
+        };
+        
         \addlegendentry{Bellman--Held--Karp}
 
         \end{groupplot}
@@ -209,7 +235,7 @@
 {\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Bellman-Held-Karp} \par
 {\small
-Esse era o algoritmo que esperavamos que mais se beneficiasse com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica, ou seja, precisa consultar uma tabela de valores com muita frequência. {\color{red} Isso ocorreu: note que a queda de missrate foi de 51,26\%, 51,68\% e 56,97\%, respectivamente, maior que os outros algoritmos.}
+Esse era o algoritmo que esperavamos que mais se beneficiasse com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica, ou seja, precisa consultar uma tabela de valores com muita frequência.
 }
 
 \textbf{Simulador de corpo celestiais} \par
