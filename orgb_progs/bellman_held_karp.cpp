@@ -1,4 +1,5 @@
 #include <cstddef>
+#include <cstdint>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -85,16 +86,13 @@ int main()
         for (int j = 0; j < GRAPH_SIZE; j++)
             row.push_back(graph_values(rng));
 
-    std::vector<int> res = bellman_held_karp(graph);
+    const std::vector<int> tour = bellman_held_karp(graph);
 
-    for (std::size_t i = 0; i < res.size(); ++i)
-    {
-        if (i > 0)
-            std::cout << " -> ";
-            
-        std::cout << res[i];
-    }
-    std::cout << '\n';
+    std::uint64_t checksum = 0;
+    for (int vertex : tour)
+        checksum = checksum * 1000003 + static_cast<std::uint64_t>(vertex);
+
+    std::cout << "Checksum: " << checksum << '\n';
 
     return 0;
 }

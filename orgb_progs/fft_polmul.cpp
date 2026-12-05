@@ -1,6 +1,7 @@
 #include <cmath>
 #include <complex>
 #include <cstddef>
+#include <cstdint>
 #include <iostream>
 #include <random>
 #include <vector>
@@ -101,9 +102,9 @@ int main()
 
     const std::vector<long long> product = fft_polmul(a, b);
 
-    long long checksum = 0;
+    std::uint64_t checksum = 0;
     for (long long coefficient : product)
-        checksum += coefficient;
+        checksum = checksum * 1000003 + static_cast<std::uint64_t>(coefficient);
 
     std::cout << "Checksum: " << checksum << '\n';
 
