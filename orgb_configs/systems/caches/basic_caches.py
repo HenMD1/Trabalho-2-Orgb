@@ -25,7 +25,7 @@ class BasicL1ICache(Cache):
 
 class BasicL1DCache(Cache):
 
-    size = '32kB'
+    size = '512B' # 512B, 1kB, 2kB, (4kB)
     assoc = 8
     tag_latency = 1
     data_latency = 2

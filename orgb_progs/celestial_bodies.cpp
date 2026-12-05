@@ -9,7 +9,11 @@
 // Simulação
 // ./gem5 orgb_configs/simulate.py run-benchmark -c orgb_progs/celestial_bodies
 
+<<<<<<< HEAD
 #define NUM_CELESTIALBODIES 15
+=======
+#define NUM_CELESTIALBODIES 15
+>>>>>>> fixa
 #define NUM_STEPS 1000
 
 #define MIN_MASS 1e20
