@@ -9,8 +9,8 @@
 // Simulação
 // ./gem5 orgb_configs/simulate.py run-benchmark -c orgb_progs/celestial_bodies
 
-#define NUM_CELESTIALBODIES 512
-#define NUM_STEPS 2
+#define NUM_CELESTIALBODIES 15
+#define NUM_STEPS 1000
 
 #define MIN_MASS 1e20
 #define MAX_MASS 1e24
@@ -52,7 +52,6 @@ Point calc_acc(double mass, const Point &force)
 
 int main()
 {
-    double checksum;
     std::mt19937 rng(42);
 
     std::uniform_real_distribution<double> mass_dist(MIN_MASS, MAX_MASS);
@@ -70,8 +69,6 @@ int main()
 
     for (int _ = 0; _ < NUM_STEPS; _++)
     {
-        checksum = 0.0;
-
         for (int cb1 = 0; cb1 < cbs.size() - 1; cb1++)
             for (int cb2 = cb1 + 1; cb2 < cbs.size(); cb2++)
             {
@@ -96,12 +93,14 @@ int main()
             cb.pos.y += cb.vel.y;
 
             cb.force = {0.0, 0.0};
-
-            checksum += cb.pos.x * cb.pos.x + cb.pos.y * cb.pos.y;
         }
-
-        std::cout << "Checksum: " << checksum << std::endl;
     }
+
+    double checksum = 0.0;
+    for (const auto &cb : cbs)
+        checksum += cb.pos.x * cb.pos.x + cb.pos.y * cb.pos.y;
+
+    std::cout << "Checksum: " << checksum << '\n';
 
     return 0;
 }
