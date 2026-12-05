@@ -100,7 +100,7 @@
     E os algoritmos escolhidos foram
     \begin{itemize} 
         \item Algoritmo Bellman-Held-Karp (8 vértices)
-        \item Simulador de corpo celestiais (512 planetas, 2 passos)
+        \item Simulador de corpo celestiais (15 planetas, 1000 passos)
         \item FFT para produtos de polinômios (1024 coeficientes)
     \end{itemize}
 
@@ -152,28 +152,28 @@
         % BHK
         \addplot[blue, mark=o]
         coordinates {
-            (16,  0.528274)
-            (32,  0.529833)
-            (64,  0.531035)
-            (128, 0.532121)
+            (16,  0.529389)
+            (32,  0.532672)
+            (64,  0.534158)
+            (128, 0.535059)
         };
 
         % CB
         \addplot[red, mark=o]
         coordinates {
-            (16,  1.235593)
-            (32,  1.262461)
-            (64,  1.268223)
-            (128, 1.268245)
+            (16,  1.240549)
+            (32,  1.240773)
+            (64,  1.240773)
+            (128, 1.240773)
         };
 
         % FFT
         \addplot[green, mark=o]
         coordinates {
-            (16,  0.956539)
-            (32,  0.959280)
-            (64,  0.963434)
-            (128, 0.962359)
+            (16,  0.935880)
+            (32,  0.940480)
+            (64,  0.943435)
+            (128, 0.949849)
         };
 
 
@@ -182,28 +182,28 @@
         % BHK
         \addplot[blue, mark=o]
         coordinates {
-            (16,  0.022542)
-            (32,  0.022476)
-            (64,  0.022425)
-            (128, 0.022379)
+            (16,  0.022491)
+            (32,  0.022352)
+            (64,  0.022290)
+            (128, 0.022252)
         };
 
         % CB
         \addplot[red, mark=o]
         coordinates {
-            (16,  0.026435)
-            (32,  0.025872)
-            (64,  0.025755)
-            (128, 0.025754)
+            (16,  0.011592)
+            (32,  0.011590)
+            (64,  0.011590)
+            (128, 0.011590)
         };
 
         % FFT
         \addplot[green, mark=o]
         coordinates {
-            (16,  0.019759)
-            (32,  0.019703)
-            (64,  0.019618)
-            (128, 0.019640)
+            (16,  0.020199)
+            (32,  0.020100)
+            (64,  0.020037)
+            (128, 0.019902)
         };
 
         % Gráfico 3
@@ -222,28 +222,28 @@
         % BHK
         \addplot[blue, mark=o]
         coordinates {
-            (16,  0.003898)
-            (32,  0.001900)
-            (64,  0.000918)
-            (128, 0.000395)
+            (16,  0.003727)
+            (32,  0.001810)
+            (64,  0.000861)
+            (128, 0.000346)
         };
 
         % CB
         \addplot[red, mark=o]
         coordinates {
-            (16,  0.012324)
-            (32,  0.002294)
-            (64,  0.000066)
-            (128, 0.000063)
+            (16,  0.000101)
+            (32,  0.000089)
+            (64,  0.000088)
+            (128, 0.000088)
         };
 
         % FFT
         \addplot[green, mark=o]
         coordinates {
-            (16,  0.002992)
-            (32,  0.001951)
-            (64,  0.001046)
-            (128, 0.000367)
+            (16,  0.002969)
+            (32,  0.001964)
+            (64,  0.001069)
+            (128, 0.000388)
         };
         
         \addlegendentry{Bellman--Held--Karp}
@@ -266,22 +266,24 @@
 {\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Bellman-Held-Karp} \par
 {\small
-Esse era o algoritmo que esperavamos que mais se beneficiasse com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica, ou seja, precisa consultar uma tabela de valores com muita frequência.
+Esse era o algoritmo que esperavamos que mais se beneficiasse com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica, ou seja, precisa consultar uma tabela de valores com muita frequência. Isso realmente aconteceu: o algoritmo BHK apresentou maior queda de missrate 90,72\%.
 }
 
+{\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Simulador de corpo celestiais} \par
 {\small
-[texto].
+O simulador de corpo celestiais, por sua vez, foi o que menos teve proveito do aumento da cache. Isso aconteceu, pois ele armazena dados de poucos planetas e reutiliza os mesmos valores várias vezes, isso permite que o algoritmo faça muito proveito da localidade temporal.
 }
 
+{\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{FFT para produtos de polinômios} \par
 {\small
-[texto].
+O algoritmo de FFT para produtos de polinômios também se beneficiou bastante, apresentando queda de missrate de 86,93\%. Isso ocorreu, pois ele também exige diversas consultas na memória para consultar os coeficientes dos polinômios.
 }
 
 \textbf{Média de IPC} \par
 {\small
-[texto].
+As médias calculadas foram 0,901939 para 16 kB, 0,904642, para 32 kB, 0,906122 para 64 kB e 0,908560 para 128 kB.
 }
 
 
