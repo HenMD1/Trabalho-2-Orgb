@@ -38,13 +38,9 @@
     \titlepage
 \end{frame}
 
-\begin{frame}{Sumário}
-    \tableofcontents
-\end{frame}
-
 \section{Configuração fixa e parâmetros alterados}
 \begin{frame}{Modificações}
-    Para a configuração fixa, modificamos esses parâmetros abaixo da configuração padrão.
+    A configuração fixa parte da configuração padrão com as alterações abaixo.
 
     \begin{columns}[T, onlytextwidth]
         \small
@@ -96,8 +92,8 @@
     Essa seleção foi feita para tentar garantir que as reduções em uma variável criem os gargalos esperados e os aumentos não criem gargalos inesperados.
 \end{frame}
 
-\begin{frame}{Parâmetros}
-    Os parâmetros selecionados para serem alterados foram
+\begin{frame}{Parâmetros e algoritmos}
+    Selecionamos três parâmetros para os testes.
     \begin{itemize}
         \item Tamanho da memória cache L1 de dados: (512B, 1kB, 2kB, \textbf{*4kB}) 
         \item Quantidade máxima de instruções emitidas: (1, 2, 3, \textbf{*4})
@@ -105,24 +101,23 @@
     \end{itemize}
 
     \vspace{\baselineskip}
-    E os algoritmos escolhidos foram
+    Escolhemos três algoritmos para os testes.
     \begin{itemize} 
-        \item Algoritmo Bellman-Held-Karp top-down (8 vértices)
-        \item FFT para produtos de polinômios (256 coeficientes)
-        \item Simulador de corpo celestiais (20 planetas, 1000 passos)
+        \item Algoritmo Bellman-Held-Karp top-down (\textbf{BHK})
+        \item FFT para produtos de polinômios (\textbf{FFT})
+        \item Simulador de corpos celestiais (\textbf{CB})
     \end{itemize}
 
-    É esperado que cada um deles seja mais beneficiado pelo parâmetro correspondente.
+    Esperamos que cada algoritmo se beneficie mais da alteração no parâmetro correspondente.
 
     \vspace{\baselineskip}
-    Todos os dados podem ser verificados no \href{https://github.com/HenMD1/Trabalho-2-Orgb}{\underline{Repositório do GitHub}}
+    Todos os algoritmos, entradas e dados podem ser verificados no \href{https://github.com/HenMD1/Trabalho-2-Orgb}{\underline{repositório do GitHub}}.
 
     \begin{tikzpicture}[remember picture, overlay]
         \node[anchor=south west, font=\small\itshape] at (current page.south west)
         {*Configuração fixa};
     \end{tikzpicture}
 \end{frame}
-
 
 \section{Configuração 1}
 \begin{frame}{Resultados}
@@ -260,7 +255,7 @@
         };
         
         \addlegendentry{Bellman--Held--Karp}
-        \addlegendentry{Simulador de corpo celestiais}
+        \addlegendentry{Simulador de corpos celestiais}
         \addlegendentry{FFT para produtos de polinômios}
 
         \end{groupplot}
@@ -274,7 +269,7 @@
 
     \begin{tikzpicture}[remember picture, overlay]
         \node[anchor=south west, font=\small\itshape] at (current page.south west)
-        {*FPMI: Faltas Por Mil Instruções};
+        {*FPMI: Faltas por mil instruções};
     \end{tikzpicture}
 
 \end{frame}
@@ -288,15 +283,15 @@ Esse era o algoritmo que esperávamos que houvesse maior redução de faltas com
 }
 
 {\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
-\textbf{Simulador de corpo celestiais} \par
+\textbf{Simulador de corpos celestiais} \par
 {\small
-O simulador de corpo celestiais, por sua vez, foi o que menos teve proveito do aumento da cache. Isso aconteceu, pois ele armazena dados de poucos planetas e já apresentava cache miss baixo. A queda de FPMI executadas foi de -26,32.
+O simulador de corpos celestiais foi o que menos se beneficiou do aumento da cache, pois armazena dados de poucos planetas e já apresentava poucas faltas na cache. A variação nas FPMI foi de -26,32.
 }
 
 {\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{FFT para produtos de polinômios} \par
 {\small
-Surpreendemente o FFT para produtos de polinômios também se beneficiou bastante, apresentando queda de FPMI executadas de -51,43. Isso ocorreu, pois ele também exige diversas consultas na memória para verificar os coeficientes dos polinômios.
+Surpreendentemente, o programa de FFT para produtos de polinômios também se beneficiou bastante, com uma variação de -51,43 nas FPMI. Isso ocorreu porque ele também exige várias consultas à memória para verificar os coeficientes dos polinômios.
 }
 
 \textbf{Média de IPC} \par
@@ -307,8 +302,9 @@ As médias de IPC calculadas foram 0,740 para 512 B, 0,851 para 1 KiB, 0,887 par
 
 
 \section{Configuração 2}
+\label{sec:conf2}
 \begin{frame}{Resultados}
-    Para as alterações na largura da emissão registramos os seguintes dados:
+    Os gráficos mostram os resultados das alterações na largura de emissão.
 
     \par
     \centering
@@ -440,7 +436,7 @@ As médias de IPC calculadas foram 0,740 para 512 B, 0,851 para 1 KiB, 0,887 par
         };
         
         \addlegendentry{Bellman--Held--Karp}
-        \addlegendentry{Simulador de corpo celestiais}
+        \addlegendentry{Simulador de corpos celestiais}
         \addlegendentry{FFT para produtos de polinômios}
 
         \end{groupplot}
@@ -464,13 +460,13 @@ As médias de IPC calculadas foram 0,740 para 512 B, 0,851 para 1 KiB, 0,887 par
 {\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Bellman-Held-Karp} \par
 {\small
-O Bellman-Held-Karp foi um algoritmo não se beneficiou tanto quanto os outros, apresentando um aumento no IPC de apenas 47,36\%. Isso ocorreu porque a abordagem de implementação top-down tem muitas cadeias de dependência que limitam a ocorrência de paralelismo.
+O algoritmo Bellman-Held-Karp se beneficiou menos que os outros, com um aumento de apenas 47,36\% no IPC. Isso ocorreu porque a abordagem de implementação top-down tem muitas cadeias de dependência que limitam a ocorrência de paralelismo.
 }
 
 {\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
-\textbf{Simulador de corpo celestiais} \par
+\textbf{Simulador de corpos celestiais} \par
 {\small
-O simulador, de forma imprevisível, superou o FFT, apresentando aumento de IPC de 90,26\%. Isso provavelmente ocorreu, pois calcular a força entre dois planetas requer fazer duas subtrações, quando IW \(=\) 1, não conseguimos realizar essas duas operações em paralelo, mas quando IW \(>\) 1 isso é possível e causa um grande ganho de desempenho.
+Surpreendentemente, o simulador superou o programa de FFT, com um aumento de 90,26\% no IPC. Isso provavelmente ocorreu porque o cálculo da força entre dois planetas exige duas subtrações. Com IW \(=\) 1, essas operações são feitas em série. Com IW \(>\) 1, elas podem ocorrer em paralelo, o que gera um grande ganho de desempenho.
 }
 
 {\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
@@ -489,7 +485,7 @@ As médias de IPC calculadas foram 0,521 para 1 de largura, 0,848 para 2, 0,900 
 
 \section{Configuração 3}
 \begin{frame}{Resultados}
-    Para as alterações no tamanho do buffer de escrita registramos os seguintes dados:
+    Os gráficos mostram os resultados das alterações na capacidade do buffer de escrita.
 
     \par
     \centering
@@ -553,7 +549,7 @@ As médias de IPC calculadas foram 0,521 para 1 de largura, 0,848 para 2, 0,900 
 
         % Gráfico 2
         \nextgroupplot[
-            xlabel={Capacidade da fila de escrita},
+            xlabel={Capacidade do buffer de escrita},
             ylabel={Tempo (seg)},
             legend columns=-1,
             legend to name=legendaBellman,
@@ -592,7 +588,7 @@ As médias de IPC calculadas foram 0,521 para 1 de largura, 0,848 para 2, 0,900 
         };
         
         \addlegendentry{Bellman--Held--Karp}
-        \addlegendentry{Simulador de corpo celestiais}
+        \addlegendentry{Simulador de corpos celestiais}
         \addlegendentry{FFT para produtos de polinômios}
 
         \end{groupplot}
@@ -611,13 +607,13 @@ As médias de IPC calculadas foram 0,521 para 1 de largura, 0,848 para 2, 0,900 
 {\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Bellman-Held-Karp} \par
 {\small
-O BHK mais uma vez, não era esperado ser o algoritmo que mais se aproveitaria dessas alterações, isso pode ser visto no seu IPC que só subiu em 28,784\%. A causa mais provável é, novamente, as dependências entre cada chamada recursiva que reduz o paralelismo.
+Como esperado, o BHK teve um ganho menor, de 28,784\% no IPC. A explicação mais provável é, novamente, que as dependências entre as chamadas recursivas reduzem drasticamente o paralelismo.
 }
 
 {\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
-\textbf{Simulador de corpo celestiais} \par
+\textbf{Simulador de corpos celestiais} \par
 {\small
-Dessa vez acreditava-se o simulador de corpo celestiais fosse o mais beneficiado por essa alteração. Isso realmente aconteceu, ele apresentou aumento de IPC de mais de 100\%. Isso ocorreu por que nele há um laço duplo que escreve em dois vetores de duas posições e só essa seção já compõe uma grande parte dos ciclos executados.
+Dessa vez, esperávamos que o simulador de corpos celestiais fosse o mais beneficiado pela alteração. O IPC aumentou mais de 100\%. Isso ocorreu porque o simulador contém um laço duplo que escreve em dois vetores de duas posições. Só essa seção já responde por grande parte dos ciclos executados.
 }
 
 {\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
@@ -632,5 +628,23 @@ As médias de IPC calculadas foram 0,577 para 3 entradas, 0,757 para 6, 0,901 pa
 }
 \end{frame}
 
+\section{Conclusão}
+\begin{frame}{Discussão do tempo de execução}
+
+\textbf{Configuração 1} \par
+{\small
+Na configuração 1, variamos o tamanho da cache L1 de dados e observamos pouca variação no IPC e no tempo de simulação. O principal benefício foi a redução do número de acessos à cache L2. Como esses acessos tinham um custo baixo, o tempo de simulação e o IPC permaneceram relativamente estáveis.
+}
+
+\textbf{Configuração 2} \par
+{\small
+Na configuração 2, a mudança na largura de emissão de instruções gerou um ganho muito maior. Com a emissão limitada a 1 instrução por ciclo, muitas instruções eram decodificadas, mas emitidas lentamente. Os programas CB e FFT apresentaram variações relativas superiores a 40\% no tempo de execução.
+}
+
+\textbf{Configuração 3} \par
+{\small
+Na configuração 3, variamos a capacidade do buffer de escrita para favorecer o CB, que executa muitas operações de escrita pelos motivos citados na seção \nameref{sec:conf2}. Como os outros algoritmos executam menos operações de escrita, os tempos de execução do BHK e do programa de FFT variaram 22,35\% e 35,10\%, respectivamente.
+}
+\end{frame}
 
 \end{document}
