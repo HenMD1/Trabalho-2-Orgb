@@ -51,7 +51,7 @@ from m5.objects import SystemXBar
 
 class MyIntALU(FUDesc):
     opList = [ OpDesc(opClass='IntAlu') ]
-    count = 2
+    count = 3
 
 class MyIntMultDiv(FUDesc):
     opList = [ OpDesc(opClass='IntMult', opLat=3, pipelined=True),
@@ -64,19 +64,19 @@ class MyIntMultDiv(FUDesc):
     if buildEnv['TARGET_ISA'] in ('x86'):
         opList[1].opLat=1
 
-    count = 2
+    count = 3
 
 class My_FP_ALU(FUDesc):
     opList = [ OpDesc(opClass='FloatAdd', opLat=2),
                OpDesc(opClass='FloatCmp', opLat=2),
                OpDesc(opClass='FloatCvt', opLat=2) ]
-    count = 2
+    count = 3
 
 class My_FP_MultDiv(FUDesc):
     opList = [ OpDesc(opClass='FloatMult', opLat=4),
                OpDesc(opClass='FloatDiv',  opLat=12, pipelined=False),
                OpDesc(opClass='FloatSqrt', opLat=24, pipelined=False) ]
-    count = 1 # (1), 2, 3, 4
+    count = 3
 
 class My_SIMD_Unit(FUDesc):
     opList = [ OpDesc(opClass='SimdAdd',          opLat=2),
@@ -99,13 +99,13 @@ class My_SIMD_Unit(FUDesc):
                OpDesc(opClass='SimdFloatMult',    opLat=2),
                OpDesc(opClass='SimdFloatMultAcc', opLat=2),
                OpDesc(opClass='SimdFloatSqrt',    opLat=2) ]
-    count = 2
+    count = 3
 
 class MyMemUnit(FUDesc):
     opList = [ OpDesc(opClass='MemRead'),
                OpDesc(opClass='MemWrite'),
                OpDesc(opClass='IprAccess', opLat = 2, pipelined = False) ]
-    count = 2
+    count = 3
 
 class MyFUPool(FUPool):
     FUList = [ MyIntALU(), MyIntMultDiv(), My_FP_ALU(),
@@ -163,7 +163,7 @@ class MyO3CPU(DerivO3CPU):
     numIQEntries     =  128 # Number of instruction queue entries
     numROBEntries    =  256 # Number of reorder buffer entries
     LQEntries        =  64 # Number of load queue entries
-    SQEntries        =  12 # Number of store queue entries
+    SQEntries        =  12 # Number of store queue entries    3, 6, (12), 20
 
     numPhysIntRegs   =  192 # Number of physical integer registers
     numPhysFloatRegs =  192 # Number of physical floating point registers
@@ -179,7 +179,7 @@ class MyO3CPU(DerivO3CPU):
     decodeWidth   = 8 # Decode width
     renameWidth   = 8 # Rename width
     dispatchWidth = 8 # Dispatch width
-    issueWidth    = 4 # Issue width       # 2, (4), 6, 8
+    issueWidth    = 4 # Issue width       # 1, 2, 3, (4)
     wbWidth       = 8 # Writeback width
     commitWidth   = 8 # Commit width
     squashWidth   = 16 # Squash width

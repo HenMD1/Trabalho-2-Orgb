@@ -2,8 +2,10 @@
 #include <cstdint>
 #include <iostream>
 #include <limits>
+#include <map>
 #include <random>
-#include <stdexcept>
+#include <set>
+#include <utility>
 #include <vector>
 
 // Compilação
@@ -20,61 +22,53 @@ struct BestStep
     int next_vertex;
 };
 
-std::vector<int> bellman_held_karp(std::vector<std::vector<int>> graph)
+using Memo = std::map<std::pair<int, std::set<int>>, BestStep>;
+
+BestStep find_best_step(const std::vector<std::vector<int>> &graph, int current, const std::set<int> &remaining, Memo &memo)
 {
-    const std::size_t vertex_count = graph.size();
-    if (vertex_count <= 1)
-        return {0, 0};
-    if (vertex_count > std::numeric_limits<std::size_t>::digits)
-        throw std::length_error("Too many vertices for the Held-Karp bitmask");
+    if (remaining.empty())
+        return {graph[current][0], 0};
 
-    const std::size_t mask_count = std::size_t{1} << (vertex_count - 1);
-    const std::size_t full_mask = mask_count - 1;
-    std::vector<BestStep> table;
-    if (mask_count > table.max_size() / vertex_count)
-        throw std::length_error("Held-Karp table is too large");
-    table.resize(mask_count * vertex_count);
+    const auto key = std::make_pair(current, remaining);
+    const auto saved = memo.find(key);
 
-    // Com a máscara vazia, basta voltar do vértice atual ao vértice 0.
-    for (std::size_t vertex = 0; vertex < vertex_count; ++vertex)
-        table[vertex] = {graph[vertex][0], 0};
+    if (saved != memo.end())
+        return saved->second;
 
-    // Remover um bit sempre leva a uma máscara menor, já calculada.
-    for (std::size_t mask = 1; mask < mask_count; ++mask)
+    BestStep best{std::numeric_limits<long long>::max(), -1};
+
+    for (int next : remaining)
     {
-        // O vértice 0 só inicia o percurso com todos os outros ainda por visitar.
-        const std::size_t first_vertex = mask == full_mask ? 0 : 1;
-        for (std::size_t current = first_vertex; current < vertex_count; ++current)
-        {
-            if (current != 0 && (mask & (std::size_t{1} << (current - 1))) != 0)
-                continue;
+        std::set<int> remaining_after_next = remaining;
+        remaining_after_next.erase(next);
 
-            BestStep best{std::numeric_limits<long long>::max(), -1};
-            for (std::size_t next = 1; next < vertex_count; ++next)
-            {
-                const std::size_t bit = std::size_t{1} << (next - 1);
-                if ((mask & bit) == 0)
-                    continue;
-
-                const BestStep &rest = table[(mask ^ bit) * vertex_count + next];
-                const long long cost = graph[current][next] + rest.cost;
-                if (cost < best.cost)
-                    best = {cost, static_cast<int>(next)};
-            }
-
-            table[mask * vertex_count + current] = best;
-        }
+        const BestStep rest = find_best_step(graph, next, remaining_after_next, memo);
+        const long long cost = graph[current][next] + rest.cost;
+        
+        if (cost < best.cost)
+            best = {cost, next};
     }
 
+    memo.emplace(key, best);
+    return best;
+}
+
+std::vector<int> bellman_held_karp(std::vector<std::vector<int>> graph)
+{
+    Memo memo;
+    int current = 0;
     std::vector<int> tour{0};
-    std::size_t current = 0;
-    std::size_t mask = full_mask;
-    while (mask != 0)
+
+    std::set<int> remaining;
+    for (size_t vertex = 1; vertex < graph.size(); ++vertex)
+        remaining.insert((int)vertex);
+
+    while (!remaining.empty())
     {
-        const int next = table[mask * vertex_count + current].next_vertex;
-        tour.push_back(next);
-        current = static_cast<std::size_t>(next);
-        mask ^= std::size_t{1} << (current - 1);
+        const BestStep step = find_best_step(graph, current, remaining, memo);
+        current = step.next_vertex;
+        tour.push_back(current);
+        remaining.erase(current);
     }
 
     tour.push_back(0);

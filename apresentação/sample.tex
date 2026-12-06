@@ -6,7 +6,13 @@
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
 
 % Demais bibliotecas
-\usepackage{tikz, pgfplots, calc, color}
+\usepackage{tikz, pgfplots, calc, color, hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=black,
+    citecolor=black
+}
 
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
@@ -77,10 +83,11 @@
             \textbf{Unidades funcionais}
     
             \begin{itemize}
-                \item MyIntMultDiv.count $1 \rightarrow 2$
-                \item My\_FP\_ALU.count $1 \rightarrow 2$
-                \item My\_SIMD\_Unit $1 \rightarrow 2$
-                \item MyMemUnit.count $1 \rightarrow 2$
+                \item MyIntMultDiv.count $1 \rightarrow 3$
+                \item My\_FP\_ALU.count $1 \rightarrow 3$
+                \item My\_SIMD\_Unit $1 \rightarrow 3$
+                \item MyMemUnit.count $1 \rightarrow 3$
+                \item My\_FP\_MultDiv.count $1 \rightarrow 3$
             \end{itemize}
         \end{column}
     \end{columns}
@@ -93,19 +100,22 @@
     Os parâmetros selecionados para serem alterados foram
     \begin{itemize}
         \item Tamanho da memória cache L1 de dados: (512B, 1kB, 2kB, \textbf{*4kB}) 
-        \item Quantidade de unidades funcionais de multiplicação e divisão: (\textbf{*1},  2, 3, 4)
-        \item Quantidade máxima de instruções emitidas: (2, \textbf{*4}, 6, 8)
+        \item Quantidade máxima de instruções emitidas: (1, 2, 3, \textbf{*4})
+        \item Tamanho do buffer de escrita: (3, 6, \textbf{*12}, 20)
     \end{itemize}
 
     \vspace{\baselineskip}
     E os algoritmos escolhidos foram
     \begin{itemize} 
-        \item Algoritmo Bellman-Held-Karp (8 vértices)
-        \item Simulador de corpo celestiais (20 planetas, 1000 passos)
+        \item Algoritmo Bellman-Held-Karp top-down (8 vértices)
         \item FFT para produtos de polinômios (256 coeficientes)
+        \item Simulador de corpo celestiais (20 planetas, 1000 passos)
     \end{itemize}
 
     É esperado que cada um deles seja mais beneficiado pelo parâmetro correspondente.
+
+    \vspace{\baselineskip}
+    Todos os dados podem ser verificados no \href{https://github.com/HenMD1/Trabalho-2-Orgb}{\underline{Repositório do GitHub}}
 
     \begin{tikzpicture}[remember picture, overlay]
         \node[anchor=south west, font=\small\itshape] at (current page.south west)
@@ -135,7 +145,7 @@
             grid=major,
             xmin=400,
             xmax=4200,
-            xtick={512,1000,2000,4000},
+            xtick={512, 1024, 2048, 4096},
             scaled y ticks=false,
             yticklabel style={
                 /pgf/number format/fixed,
@@ -153,60 +163,60 @@
             ylabel={IPC},
         ]
         % BHK
-        \addplot[blue, mark=o]
+        \addplot[blue, mark=o] 
         coordinates {
-            (512,  0.445603)
-            (1000, 0.485454)
-            (2000, 0.516473)
-            (4000, 0.523288)
+            (512,  0.448951)
+            (1024, 0.491248)
+            (2048, 0.524466)
+            (4096, 0.531105)
         };
-
+        
         % CB
-        \addplot[red, mark=o]
+        \addplot[red, mark=o] 
         coordinates {
-            (512,  1.054121)
-            (1000, 1.201168)
-            (2000, 1.247275)
-            (4000, 1.257621)
+            (512,  1.047873)
+            (1024, 1.210506)
+            (2048, 1.258877)
+            (4096, 1.268772)
         };
-
+        
         % FFT
-        \addplot[green, mark=o]
+        \addplot[green, mark=o] 
         coordinates {
-            (512,  0.706689)
-            (1000, 0.837753)
-            (2000, 0.880141)
-            (4000, 0.884402)
+            (512,  0.724391)
+            (1024, 0.850337)
+            (2048, 0.877860)
+            (4096, 0.901977)
         };
 
 
         % Gráfico 2
         \nextgroupplot[ylabel={Tempo (seg)}]
         % BHK
-        \addplot[blue, mark=o]
+        \addplot[blue, mark=o] 
         coordinates {
-            (512,  0.026719)
-            (1000, 0.024526)
-            (2000, 0.023053)
-            (4000, 0.022753)
+            (512,  0.026520)
+            (1024, 0.024237)
+            (2048, 0.022702)
+            (4096, 0.022418)
         };
-
+        
         % CB
-        \addplot[red, mark=o]
+        \addplot[red, mark=o] 
         coordinates {
-            (512,  0.023967)
-            (1000, 0.021033)
-            (2000, 0.020256)
-            (4000, 0.020089)
+            (512,  0.024110)
+            (1024, 0.020871)
+            (2048, 0.020069)
+            (4096, 0.019912)
         };
-
+        
         % FFT
-        \addplot[green, mark=o]
+        \addplot[green, mark=o] 
         coordinates {
-            (512,  0.006051)
-            (1000, 0.005104)
-            (2000, 0.004858)
-            (4000, 0.004835)
+            (512,  0.005903)
+            (1024, 0.005029)
+            (2048, 0.004871)
+            (4096, 0.004741)
         };
 
         % Gráfico 3
@@ -225,28 +235,28 @@
         % BHK
         \addplot[blue, mark=o]
         coordinates {
-            (512,  66.8444)
-            (1000, 36.8515)
-            (2000, 12.1437)
-            (4000, 6.2096)
+            (512, 67.7862)
+            (1024, 37.6906)
+            (2048, 12.4720)
+            (4096, 6.2332)
         };
-
+        
         % CB
         \addplot[red, mark=o]
         coordinates {
-            (512,  25.9088)
-            (1000, 6.0138)
-            (2000, 0.8258)
-            (4000, 0.0349)
+            (512, 26.3563)
+            (1024, 5.9823)
+            (2048, 0.8266)
+            (4096, 0.0355)
         };
-
+        
         % FFT
         \addplot[green, mark=o]
         coordinates {
-            (512,  55.1928)
-            (1000, 23.2101)
-            (2000, 9.6300)
-            (4000, 2.9953)
+            (512, 54.4182)
+            (1024, 23.6420)
+            (2048, 10.6253)
+            (4096, 2.9857)
         };
         
         \addlegendentry{Bellman--Held--Karp}
@@ -274,40 +284,352 @@
 {\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Bellman-Held-Karp} \par
 {\small
-Esse era o algoritmo que esperávamos que houvesse maior redução de faltas com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica. Isso realmente aconteceu, o algoritmo BHK apresentou maior variação de FPMI executadas: -60,63.
+Esse era o algoritmo que esperávamos que houvesse maior redução de faltas com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica. Isso realmente aconteceu, o algoritmo BHK apresentou maior variação de FPMI executadas: -61,55.
 }
 
 {\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Simulador de corpo celestiais} \par
 {\small
-O simulador de corpo celestiais, por sua vez, foi o que menos teve proveito do aumento da cache. Isso aconteceu, pois ele armazena dados de poucos planetas e já apresentava cache miss baixo. A queda de FPMI executadas foi de -25,87.
+O simulador de corpo celestiais, por sua vez, foi o que menos teve proveito do aumento da cache. Isso aconteceu, pois ele armazena dados de poucos planetas e já apresentava cache miss baixo. A queda de FPMI executadas foi de -26,32.
 }
 
 {\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{FFT para produtos de polinômios} \par
 {\small
-Surpreendemente o FFT para produtos de polinômios também se beneficiou bastante, apresentando queda de FPMI executadas de -52,20. Isso ocorreu, pois ele também exige diversas consultas na memória para verificar os coeficientes dos polinômios.
+Surpreendemente o FFT para produtos de polinômios também se beneficiou bastante, apresentando queda de FPMI executadas de -51,43. Isso ocorreu, pois ele também exige diversas consultas na memória para verificar os coeficientes dos polinômios.
 }
 
 \textbf{Média de IPC} \par
 {\small
-As médias de IPC calculadas foram 0,735 para 512B, 0,841 para 1kB, 0,881 para 2kB e 0,888 para 4kB. Ou seja, aumentando o tamanho da cache em 8x, só causou um aumento de 20,80\%.
+As médias de IPC calculadas foram 0,740 para 512 B, 0,851 para 1 KiB, 0,887 para 2 KiB e 0,901 para 4 KiB. Ao aumentar a capacidade da cache L1 de dados em um fator de 8, o IPC médio só aumentou 21,64\%.
 }
 \end{frame}
 
 
 \section{Configuração 2}
 \begin{frame}{Resultados}
+    Para as alterações na largura da emissão registramos os seguintes dados:
+
+    \par
+    \centering
+    \scriptsize
+
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={
+                group size=1 by 3,
+                vertical sep=0.4cm,
+                x descriptions at=edge bottom
+            },
+            width=0.85\textwidth,
+            height=0.15\textheight,
+            scale only axis,
+            grid=major,
+            xtick={1, 2, 3, 4},
+            scaled y ticks=false,
+            yticklabel style={
+                /pgf/number format/fixed,
+                /pgf/number format/fixed zerofill,
+                /pgf/number format/precision=5
+            },
+            ylabel style={
+                at={(axis description cs:-0.11,0.5)},
+                anchor=center
+            }
+        ]
+
+        % Gráfico 1
+        \nextgroupplot[
+            ylabel={IPC},
+        ]
+        % BHK
+        \addplot[blue, mark=o]
+        coordinates {
+            (1, 0.360406)
+            (2, 0.491982)
+            (3, 0.525524)
+            (4, 0.531105)
+        };
+
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (1, 0.666879)
+            (2, 1.203220)
+            (3, 1.257198)
+            (4, 1.268772)
+        };
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (1, 0.535715)
+            (2, 0.847446)
+            (3, 0.916532)
+            (4, 0.901977)
+        };
+
+
+        % Gráfico 2
+        \nextgroupplot[ylabel={Tempo (seg)}]
+        % BHK
+        \addplot[blue, mark=o]
+        coordinates {
+            (1, 0.033036)
+            (2, 0.024201)
+            (3, 0.022656)
+            (4, 0.022418)
+        };
+
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (1, 0.037884)
+            (2, 0.020997)
+            (3, 0.020096)
+            (4, 0.019912)
+        };
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (1, 0.007982)
+            (2, 0.005046)
+            (3, 0.004665)
+            (4, 0.004741)
+        };
+
+        % Gráfico 3
+        \nextgroupplot[
+            xlabel={Tamanho da emissão de instruções},
+            ylabel={*CIBPC},
+            legend columns=-1,
+            legend to name=legendaBellman,
+            legend style={
+                column sep=4pt,
+                draw=none,
+                font=\scriptsize
+            }
+        ]
+        
+        % BHK
+        \addplot[blue, mark=o]
+        coordinates {
+            (1, 0.7856)
+            (2, 0.5804)
+            (3, 0.3602)
+            (4, 0.1552)
+        };
+
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (1, 0.9946)
+            (2, 0.8609)
+            (3, 0.4445)
+            (4, 0.1967)
+        };
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (1, 0.9378)
+            (2, 0.7378)
+            (3, 0.4156)
+            (4, 0.1753)
+        };
+        
+        \addlegendentry{Bellman--Held--Karp}
+        \addlegendentry{Simulador de corpo celestiais}
+        \addlegendentry{FFT para produtos de polinômios}
+
+        \end{groupplot}
+    \end{tikzpicture}
+
+    % Legenda
+    \par
+    \vfill
+    \centering
+    \pgfplotslegendfromname{legendaBellman}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, font=\small\itshape] at (current page.south west)
+        {*CIBPC: fração de ciclos em que a emissão atingiu a largura configurada.};
+    \end{tikzpicture}
+
 \end{frame}
 
 \begin{frame}{Análise}
+
+{\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{Bellman-Held-Karp} \par
+{\small
+O Bellman-Held-Karp foi um algoritmo não se beneficiou tanto quanto os outros, apresentando um aumento no IPC de apenas 47,36\%. Isso ocorreu porque a abordagem de implementação top-down tem muitas cadeias de dependência que limitam a ocorrência de paralelismo.
+}
+
+{\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{Simulador de corpo celestiais} \par
+{\small
+O simulador, de forma imprevisível, superou o FFT, apresentando aumento de IPC de 90,26\%. Isso provavelmente ocorreu, pois calcular a força entre dois planetas requer fazer duas subtrações, quando IW \(=\) 1, não conseguimos realizar essas duas operações em paralelo, mas quando IW \(>\) 1 isso é possível e causa um grande ganho de desempenho.
+}
+
+{\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{FFT para produtos de polinômios} \par
+{\small
+O FFT, programa que era esperado de mais se beneficiar dessa variação, teve uma variação positiva de 68,37\% do IPC. O que era esperado por ser um algoritmo de divisão e conquista com muitos processos independentes entre si.
+}
+
+\textbf{Média de IPC} \par
+{\small
+As médias de IPC calculadas foram 0,521 para 1 de largura, 0,848 para 2, 0,900 para 3 e 0,901 para 4. Ao aumentar o envio de instruções em um fator de 4, o IPC médio aumentou 72,86\%.
+}
+
+
 \end{frame}
 
 \section{Configuração 3}
 \begin{frame}{Resultados}
+    Para as alterações no tamanho do buffer de escrita registramos os seguintes dados:
+
+    \par
+    \centering
+    \scriptsize
+
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={
+                group size=1 by 2,
+                vertical sep=0.4cm,
+                x descriptions at=edge bottom
+            },
+            width=0.85\textwidth,
+            height=0.15\textheight,
+            scale only axis,
+            grid=major,
+            xtick={3, 6, 12, 20},
+            scaled y ticks=false,
+            yticklabel style={
+                /pgf/number format/fixed,
+                /pgf/number format/fixed zerofill,
+                /pgf/number format/precision=5
+            },
+            ylabel style={
+                at={(axis description cs:-0.11,0.5)},
+                anchor=center
+            }
+        ]
+
+        % Gráfico 1
+        \nextgroupplot[
+            ylabel={IPC},
+        ]
+        % BHK
+        \addplot[blue, mark=o]
+        coordinates {
+            (3,  0.413490)
+            (6,  0.491959)
+            (12, 0.531105)
+            (20, 0.532509)
+        };
+
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (3,  0.695111)
+            (6,  0.981622)
+            (12, 1.268772)
+            (20, 1.402053)
+        };
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (3,  0.620954)
+            (6,  0.797909)
+            (12, 0.901977)
+            (20, 0.956875)
+        };
+
+
+        % Gráfico 2
+        \nextgroupplot[
+            xlabel={Capacidade da fila de escrita},
+            ylabel={Tempo (seg)},
+            legend columns=-1,
+            legend to name=legendaBellman,
+            legend style={
+                column sep=4pt,
+                draw=none,
+                font=\scriptsize
+            }
+        ]
+        
+        % BHK
+        \addplot[blue, mark=o]
+        coordinates {
+            (3,  0.028794)
+            (6,  0.024202)
+            (12, 0.022418)
+            (20, 0.022359)
+        };
+
+        % CB
+        \addplot[red, mark=o]
+        coordinates {
+            (3,  0.036346)
+            (6,  0.025737)
+            (12, 0.019912)
+            (20, 0.018019)
+        };
+
+        % FFT
+        \addplot[green, mark=o]
+        coordinates {
+            (3,  0.006886)
+            (6,  0.005359)
+            (12, 0.004741)
+            (20, 0.004469)
+        };
+        
+        \addlegendentry{Bellman--Held--Karp}
+        \addlegendentry{Simulador de corpo celestiais}
+        \addlegendentry{FFT para produtos de polinômios}
+
+        \end{groupplot}
+    \end{tikzpicture}
+
+    % Legenda
+    \par
+    \vfill
+    \centering
+    \pgfplotslegendfromname{legendaBellman}
+
 \end{frame}
 
 \begin{frame}{Análise}
+
+{\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{Bellman-Held-Karp} \par
+{\small
+O BHK mais uma vez, não era esperado ser o algoritmo que mais se aproveitaria dessas alterações, isso pode ser visto no seu IPC que só subiu em 28,784\%. A causa mais provável é, novamente, as dependências entre cada chamada recursiva que reduz o paralelismo.
+}
+
+{\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{Simulador de corpo celestiais} \par
+{\small
+Dessa vez acreditava-se o simulador de corpo celestiais fosse o mais beneficiado por essa alteração. Isso realmente aconteceu, ele apresentou aumento de IPC de mais de 100\%. Isso ocorreu por que nele há um laço duplo que escreve em dois vetores de duas posições e só essa seção já compõe uma grande parte dos ciclos executados.
+}
+
+{\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
+\textbf{FFT para produtos de polinômios} \par
+{\small
+Essa variação de parâmetros também garantiu um incremento considerável no FFT, de 54,10\% no IPC. Isso se deu porque o algoritmo também faz muitas operações de escritas nas chamadas recursivas.
+}
+
+\textbf{Média de IPC} \par
+{\small
+As médias de IPC calculadas foram 0,577 para 3 entradas, 0,757 para 6, 0,901 para 12 e 0,964 para 20. Ao aumentar a capacidade da fila em um fator de 6,67, o IPC médio aumentou 67,18\%.
+}
 \end{frame}
 
 
