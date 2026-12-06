@@ -93,25 +93,28 @@
 \end{frame}
 
 \begin{frame}{Parâmetros e algoritmos}
-    Selecionamos três parâmetros para os testes.
+    Selecionou-se esses três parâmetros para os testes.
     \begin{itemize}
         \item Tamanho da memória cache L1 de dados: (512B, 1kB, 2kB, \textbf{*4kB}) 
         \item Quantidade máxima de instruções emitidas: (1, 2, 3, \textbf{*4})
         \item Tamanho do buffer de escrita: (3, 6, \textbf{*12}, 20)
     \end{itemize}
 
-    \vspace{\baselineskip}
-    Escolhemos três algoritmos para os testes.
+    \vspace{0.2\baselineskip}
+    Escolhemos esses três algoritmos para os testes.
     \begin{itemize} 
         \item Algoritmo Bellman-Held-Karp top-down (\textbf{BHK})
         \item FFT para produtos de polinômios (\textbf{FFT})
         \item Simulador de corpos celestiais (\textbf{CB})
     \end{itemize}
 
-    Esperamos que cada algoritmo se beneficie mais da alteração no parâmetro correspondente.
-
-    \vspace{\baselineskip}
-    Todos os algoritmos, entradas e dados podem ser verificados no \href{https://github.com/HenMD1/Trabalho-2-Orgb}{\underline{repositório do GitHub}}.
+    \vspace{0.3\baselineskip}
+    {\small
+    Os parâmetros foram escolhidos de modo a beneficiar ao máximo os respectivos programas: O BHK é dependente de leituras em uma tabela de memoização, então precisa realizar muitas leituras de dados na cache. O FFT é um algoritmo D\&C e, por isso, tende a ter várias operações independentes que podem ser executadas em paralelo. O CB, por sua vez, faz muitas operações de escrita na memória, beneficiando-se do tamanho do buffer de escrita.
+    
+    \vspace{0.3\baselineskip}
+    Todos os programas, entradas e dados coletados podem ser verificados no \href{https://github.com/HenMD1/Trabalho-2-Orgb}{\underline{repositório do GitHub}}.
+    }
 
     \begin{tikzpicture}[remember picture, overlay]
         \node[anchor=south west, font=\small\itshape] at (current page.south west)
@@ -121,7 +124,7 @@
 
 \section{Configuração 1}
 \begin{frame}{Resultados}
-    Para as alterações na cache registramos os seguintes dados:
+    Para as alterações na cache registrou-se os seguintes dados:
 
     \par
     \centering
@@ -217,7 +220,7 @@
         % Gráfico 3
         \nextgroupplot[
             xlabel={Tamanho da memória cache L1},
-            ylabel={*FPMI},
+            ylabel={*CPMI},
             legend columns=-1,
             legend to name=legendaBellman,
             legend style={
@@ -269,7 +272,7 @@
 
     \begin{tikzpicture}[remember picture, overlay]
         \node[anchor=south west, font=\small\itshape] at (current page.south west)
-        {*FPMI: Faltas por mil instruções};
+        {*CPMI: quantidade de cache miss por mil instruções};
     \end{tikzpicture}
 
 \end{frame}
@@ -279,7 +282,7 @@
 {\textcolor{blue}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Bellman-Held-Karp} \par
 {\small
-Esse era o algoritmo que esperávamos que houvesse maior redução de faltas com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica. Isso realmente aconteceu, o algoritmo BHK apresentou maior variação de FPMI executadas: -61,55.
+Esse era o algoritmo que esperava-se que houvesse maior redução de faltas com a variação do tamanho da cache de dados, visto que ele se baseia no paradigma da programação dinâmica. Isso realmente aconteceu, o algoritmo BHK apresentou maior variação de FPMI executadas: -61,55.
 }
 
 {\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
@@ -298,11 +301,21 @@ Surpreendentemente, o programa de FFT para produtos de polinômios também se be
 {\small
 As médias de IPC calculadas foram 0,740 para 512 B, 0,851 para 1 KiB, 0,887 para 2 KiB e 0,901 para 4 KiB. Ao aumentar a capacidade da cache L1 de dados em um fator de 8, o IPC médio só aumentou 21,64\%.
 }
+
+\begin{tikzpicture}[remember picture, overlay]
+    \node[
+        anchor=south east,
+        font=\scriptsize\itshape,
+        xshift=-0.85cm,
+        yshift=-0.08cm
+    ] at (current page.south east)
+    {*Análise do IPC no último slide, tópico \textbf{Configuração 1}};
+\end{tikzpicture}
+    
 \end{frame}
 
 
 \section{Configuração 2}
-\label{sec:conf2}
 \begin{frame}{Resultados}
     Os gráficos mostram os resultados das alterações na largura de emissão.
 
@@ -484,6 +497,7 @@ As médias de IPC calculadas foram 0,521 para 1 de largura, 0,848 para 2, 0,900 
 \end{frame}
 
 \section{Configuração 3}
+\label{sec:conf3}
 \begin{frame}{Resultados}
     Os gráficos mostram os resultados das alterações na capacidade do buffer de escrita.
 
@@ -613,7 +627,7 @@ Como esperado, o BHK teve um ganho menor, de 28,784\% no IPC. A explicação mai
 {\textcolor{red}{\rule{\heightof{X}}{\heightof{X}}}} 
 \textbf{Simulador de corpos celestiais} \par
 {\small
-Dessa vez, esperávamos que o simulador de corpos celestiais fosse o mais beneficiado pela alteração. O IPC aumentou mais de 100\%. Isso ocorreu porque o simulador contém um laço duplo que escreve em dois vetores de duas posições. Só essa seção já responde por grande parte dos ciclos executados.
+Dessa vez, esperava-se que o simulador de corpos celestiais fosse o mais beneficiado pela alteração. O IPC aumentou mais de 100\%. Isso ocorreu porque o simulador contém um laço duplo que escreve em dois vetores de duas posições. Só essa seção já responde por grande parte dos ciclos executados.
 }
 
 {\textcolor{green}{\rule{\heightof{X}}{\heightof{X}}}} 
@@ -631,19 +645,19 @@ As médias de IPC calculadas foram 0,577 para 3 entradas, 0,757 para 6, 0,901 pa
 \section{Conclusão}
 \begin{frame}{Discussão do tempo de execução}
 
-\textbf{Configuração 1} \par
+\textbf{Configuração 1:}
 {\small
-Na configuração 1, variamos o tamanho da cache L1 de dados e observamos pouca variação no IPC e no tempo de simulação. O principal benefício foi a redução do número de acessos à cache L2. E como, provavelmente, esses acessos tinham baxio custo, o tempo de simulação e o IPC permaneceram relativamente estáveis. Variações no tempo de simulação ficaram inferiores a 20\%.
+Na configuração 1, variou-se o tamanho da cache L1 de dados e observou-se pouca variação no IPC e no tempo de simulação. O principal benefício foi a redução do número de acessos à cache L2. E como, provavelmente, esses acessos tinham baixo custo, o tempo de simulação e o IPC permaneceram relativamente estáveis ao longo de todas as variações. Variações no tempo de simulação ficaram inferiores a 20\%.
 }
 
-\textbf{Configuração 2} \par
+\textbf{Configuração 2:}
 {\small
 Na configuração 2, a mudança na largura de emissão de instruções gerou um ganho muito maior. Isso ocorreu pois limitar a emissão de instrução por ciclo em 1 é uma restrição muito forte. Ela faz com que muitas instruções fossem decodificadas, mas emitidas lentamente. Por isso todos os programas apresentaram variações relativas maiores que 30\% no tempo de execução, porém ainda assim destacam-se o CB e o FFT que demonstraram variação acima de 40\%.
 }
 
-\textbf{Configuração 3} \par
+\textbf{Configuração 3:}
 {\small
-Na configuração 3, variamos a capacidade do buffer de escrita para favorecer o CB, que executa muitas operações de escrita pelos motivos citados na seção \nameref{sec:conf2}. Como os outros algoritmos executam menos operações de escrita, os tempos de execução do BHK e do programa de FFT variaram 22,35\% e 35,10\%, respectivamente.
+Na configuração 3, variou-se a capacidade do buffer de escrita para favorecer o CB, que executa muitas operações de escrita pelos motivos citados na seção \nameref{sec:conf3}. Como os outros algoritmos executam menos operações de escrita, os tempos de execução dos programas BHK e FFT variaram 22,35\% e 35,10\%, respectivamente, enquanto o CB em 50,42\%.
 }
 \end{frame}
 
